@@ -1,0 +1,35 @@
+name: Local Directory Agent
+version: 1.0.0
+schema: v1
+
+models:
+  - name: Qwen3 8B (Agent)
+    provider: ollama
+    model: qwen3:8b
+    capabilities:
+      - tool_use
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      contextLength: 16384
+
+  - name: Qwen2.5 Coder 1.5B (Autocomplete)
+    provider: ollama
+    model: qwen2.5-coder:1.5b
+    roles:
+      - autocomplete
+
+  - name: Nomic Embed (Repo Search)
+    provider: ollama
+    model: nomic-embed-text
+    roles:
+      - embed
+
+context:
+  - provider: codebase
+  - provider: folder
+  - provider: file
+  - provider: diff
+  - provider: terminal
