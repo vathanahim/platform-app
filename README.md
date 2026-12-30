@@ -1,4 +1,4 @@
-## Architecture used to learn server drivern UI development and local agentic dev
+## Architecture used to learn server drivern UI development and local agentic dev (if applicable)
 
 - Frontend: React + TypeScript + Vite
 - Backend: Python + FastAPI + Strawberry GraphQL
