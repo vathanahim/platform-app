@@ -1,0 +1,29 @@
+name: DEV_CONFIG
+version: 1.0.0
+schema: v1
+
+models:
+  - name: Local Fullstack Agent
+    provider: ollama
+    model: qwen2.5-coder:3b      # Replace with your exact `ollama list` model tag
+    apiBase: http://localhost:11434
+    roles:
+      - chat
+      - edit
+      - apply
+    capabilities:
+      - tool_use                    # REQUIRED: Forces Agent Mode tools to load
+    defaultCompletionOptions:
+      contextLength: 16384          # Prevents silent truncation of SPEC.md + rules
+      temperature: 0.1              # Low temperature prevents hallucinated file paths
+    requestOptions:
+      timeout: 120000               # Prevents timeouts while local GPU processes
+      extraBodyProperties:
+        num_ctx: 16384              # Forces Ollama to allocate the full 16k window
+
+context:
+  - provider: file
+  - provider: codebase
+  - provider: diff
+  - provider: terminal
+  - provider: problems
