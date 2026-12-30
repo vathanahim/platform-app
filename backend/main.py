@@ -1,6 +1,7 @@
 import strawberry
 from fastapi import FastAPI
 from strawberry.fastapi import GraphQLRouter
+from fastapi.middleware.cors import CORSMiddleware
 
 
 # 1. Define the Patient data type
@@ -69,6 +70,13 @@ schema = strawberry.Schema(
 # 6. Initialize FastAPI
 app = FastAPI()
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 graphql_app = GraphQLRouter(schema)
 
 app.include_router(
